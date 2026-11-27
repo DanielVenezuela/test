@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeLab — Práctica de Programación</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="logo-badge">DEV</span>
+        <strong>CodeLab</strong>
+      </div>
+
+      <div class="level-selector" role="group" aria-label="Seleccionar nivel">
+        <button type="button" class="level-btn active" data-level="junior">Junior</button>
+        <button type="button" class="level-btn" data-level="intermedio">Intermedio</button>
+        <button type="button" class="level-btn" data-level="senior">Senior</button>
+      </div>
+
+      <div class="progress-info">
+        <span id="stepCounter">Reto 1 / 1</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <!-- Panel izquierdo: enunciado y ayuda -->
+    <section class="panel problem-panel">
+      <div class="meta-row">
+        <span id="currentLevelTag" class="tag">NIVEL JUNIOR</span>
+        <span id="currentTypeTag" class="tag secondary-tag">Ejercicio</span>
+      </div>
+
+      <h1 id="problemTitle">Cargando problema...</h1>
+      <p id="problemDescription" class="description"></p>
+
+      <div class="help-box">
+        <div class="help-actions">
+          <button id="helpBtn" type="button" class="btn btn-help">💡 Solicitar ayuda</button>
+          <span id="helpCount" class="muted-small">Ayudas usadas: 0</span>
+        </div>
+        <div id="helpContent" class="help-content hidden"></div>
+      </div>
+    </section>
+
+    <!-- Panel derecho: editor / respuesta y validación -->
+    <section class="panel editor-panel">
+      <div class="editor-header">
+        <label for="codeEditor" id="inputLabel">Tu solución / código</label>
+        <button id="resetCodeBtn" type="button" class="btn btn-ghost">Limpiar</button>
+      </div>
+
+      <textarea
+        id="codeEditor"
+        class="code-editor"
+        spellcheck="false"
+        placeholder="Escribe aquí tu código o respuesta..."
+      ></textarea>
+
+      <div class="action-bar">
+        <button id="checkBtn" type="button" class="btn btn-primary">▶ Comprobar solución</button>
+        <button id="nextBtn" type="button" class="btn btn-success" disabled>
+          🔒 Siguiente reto
+        </button>
+      </div>
+
+      <!-- Resultado de ejecución / validación -->
+      <div id="feedbackBox" class="feedback-box hidden">
+        <strong id="feedbackStatus"></strong>
+        <p id="feedbackMessage"></p>
+        <pre id="consoleOutput" class="console-output hidden"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
